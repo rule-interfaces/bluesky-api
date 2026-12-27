@@ -17,6 +17,10 @@ extension `Bluesky.AppBskyRichtextFacet.links Tests` {
                 return link
             }
         }
+        let value = Bluesky.AppBskyRichtextFacet.links(in: "https://lantern.example").first.flatMap { facet in
+            if case .appBskyRichtextFacetLink(let link) = facet.features.first { link.uri.value?.value } else { nil }
+        }
+        #expect(value == "https://lantern.example")
         #expect(links("Lees het hier: https://lantern.example/a?b=1.") == ["https://lantern.example/a?b=1"])
         #expect(links("Café ☕ https://lantern.example/é, en http://two.example!") == ["https://lantern.example/é", "http://two.example"])
         #expect(Bluesky.AppBskyRichtextFacet.links(in: "Café ☕ https://a.example").first?.index.byteStart == 10)

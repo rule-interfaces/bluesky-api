@@ -2,7 +2,7 @@ public import Coder
 public import JSON
 
 extension Bluesky.AppBskyFeedPost {
-    public static let collection = Coder::Coder.Text("app.bsky.feed.post", read: Bluesky.ATProtocol.NSID.init)
+    public static let collection = Coder::Coder.Text("app.bsky.feed.post", read: { text throws(Bluesky.ATProtocol.Error) in try Bluesky.ATProtocol.NSID(text) })
 
     public static let graphemes = 300
     public static let bytes = 3000

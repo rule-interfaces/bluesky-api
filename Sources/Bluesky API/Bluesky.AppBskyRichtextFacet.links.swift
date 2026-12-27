@@ -20,7 +20,9 @@ extension Bluesky.AppBskyRichtextFacet {
                 facets.append(
                     Self(
                         index: Bluesky.AppBskyRichtextFacetByteSlice(byteStart: Int64(index), byteEnd: Int64(end)),
-                        features: [.appBskyRichtextFacetLink(Bluesky.AppBskyRichtextFacetLink(uri: Coder::Coder.Text(uri, read: IETF.RFC.`3986`.URI.init)))]
+                        features: [
+                            .appBskyRichtextFacetLink(Bluesky.AppBskyRichtextFacetLink(uri: Coder::Coder.Text(uri, read: { text throws(IETF.RFC.`3986`.Error) in try IETF.RFC.`3986`.URI(text) })))
+                        ]
                     )
                 )
             }

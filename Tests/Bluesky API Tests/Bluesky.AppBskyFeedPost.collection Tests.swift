@@ -36,6 +36,11 @@ extension `Bluesky.AppBskyFeedPost.collection Tests` {
     }
 
     @Test
+    func `the post collection is stored as the NSID its text names`() {
+        #expect(Bluesky.AppBskyFeedPost.collection.value?.name == "post")
+    }
+
+    @Test
     func `a post is past its limits after 300 graphemes, after 3000 bytes, and after 3 languages`() {
         func post(_ text: String, langs: [String] = []) -> Bluesky.AppBskyFeedPost {
             .init(text: text, createdAt: moment, langs: langs.map(language))

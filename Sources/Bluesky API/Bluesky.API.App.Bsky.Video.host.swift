@@ -7,9 +7,9 @@ extension Bluesky.API.App.Bsky.Video {
 
     public static let audience = "did:web:" + host
 
-    public static let bound = Coder::Coder.Text("com.atproto.repo.uploadBlob", read: Bluesky.ATProtocol.NSID.init)
+    public static let bound = Coder::Coder.Text("com.atproto.repo.uploadBlob", read: { text throws(Bluesky.ATProtocol.Error) in try Bluesky.ATProtocol.NSID(text) })
 
-    public static let limits = Coder::Coder.Text("app.bsky.video.getUploadLimits", read: Bluesky.ATProtocol.NSID.init)
+    public static let limits = Coder::Coder.Text("app.bsky.video.getUploadLimits", read: { text throws(Bluesky.ATProtocol.Error) in try Bluesky.ATProtocol.NSID(text) })
 
     public static let type = "video/mp4"
     public static let limit: Int64 = 300_000_000
