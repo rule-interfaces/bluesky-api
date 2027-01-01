@@ -1,4 +1,5 @@
 import Bluesky_API
+import Byte
 import Coder
 import IETF_RFC_5646
 import JSON
@@ -28,10 +29,9 @@ extension `Bluesky.AppBskyFeedPost.collection Tests` {
             + #""facets":[{"index":{"byteStart":7,"byteEnd":32},"features":[{"$type":"app.bsky.richtext.facet#link","uri":"https://lantern.example/a"}]}],"#
             + #""embed":{"$type":"app.bsky.embed.video","video":{"$type":"blob","ref":{"$link":"bafkreiinvented"},"mimeType":"video/mp4","size":4},"#
             + #""alt":"A lantern.","aspectRatio":{"width":1080,"height":1920}},"langs":["nl"]}"#
-        var written: [UInt8] = []
-        try JSON.coder.serialize(try post.record(), into: &written)
+        let written: [Byte] = try JSON.coder.serialize(try post.record())
 
-        #expect(String(decoding: written, as: UTF8.self) == expected)
+        #expect(String(decoding: written.map(\.bitPattern), as: UTF8.self) == expected)
         #expect(try Bluesky.AppBskyFeedPost.coder.parse(expected) == post)
     }
 

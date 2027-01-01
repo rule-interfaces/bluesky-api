@@ -178,11 +178,10 @@ extension `Bluesky.API Tests` {
 extension `Bluesky.API Tests` {
     @Test
     func `a blob reads from and writes to the JSON a record holds, and links to the CID it is made with`() throws {
-        var bytes: [UInt8] = []
-        try Bluesky.Blob.coder.serialize(blob, into: &bytes)
+        let bytes: [Byte] = try Bluesky.Blob.coder.serialize(blob)
         let written = #"{"$type":"blob","ref":{"$link":"bafkreiinvented"},"mimeType":"video/mp4","size":4}"#
 
-        #expect(String(decoding: bytes, as: UTF8.self) == written)
+        #expect(text(bytes) == written)
         #expect(try Bluesky.Blob.coder.parse(written) == blob)
         #expect(blob.ref.link.text == "bafkreiinvented")
     }
