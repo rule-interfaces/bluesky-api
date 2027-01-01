@@ -168,6 +168,20 @@ extension `Bluesky.API Tests` {
     }
 
     @Test
+    func `a refusal is answered as its status and what was said as JSON`() throws {
+        var response = HTTP.Router.Response(status: .ok, content: [])
+        try Bluesky.Failure.refusal.serialize(
+            .refused(Bluesky.Error(error: Bluesky.Error.recordNotFound, message: "Could not locate record"), .badRequest),
+            into: &response
+        )
+
+        #expect(response.status == .badRequest)
+        #expect(response.headers[.contentType].first?.text == "application/json")
+        #expect(text(response.content) == #"{"error":"RecordNotFound","message":"Could not locate record"}"#)
+        #expect(throws: HTTP.Router.Error.unprintable) { try Bluesky.Failure.refusal.serialize(.unreachable, into: &response) }
+    }
+
+    @Test
     func `a request that did not reach the server or whose answer is unreadable says which`() {
         struct Offline: Swift.Error {}
         #expect(Bluesky.Failure.unreachable(Offline()) == .unreachable)
