@@ -144,7 +144,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ### Bluesky_Types_1
 
-- `638` (generated declarations)
+- `637` (generated declarations)
 
 ## Operations
 
@@ -667,4 +667,4 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-The Lexicons under `Tests/Fixtures/lexicons` are Bluesky's, from [bluesky-social/bsky](https://github.com/bluesky-social/bsky) (`app`, `chat`) at 0903fac8 and [bluesky-social/atproto](https://github.com/bluesky-social/atproto) (`com`, `tools`) at 6470e09f, under the MIT or Apache 2.0 licence; the licence texts are in `Tests/Fixtures/lexicons/licences`. The sources in the `Generated` folders under `Sources` are written from them.
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
