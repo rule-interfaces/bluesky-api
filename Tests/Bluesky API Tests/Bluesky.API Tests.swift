@@ -1,4 +1,5 @@
 import Bluesky_API
+import Bluesky_API_Test_Support
 import Byte
 import Coder
 import HTTP
@@ -42,6 +43,30 @@ extension `Bluesky.API Tests` {
 }
 
 extension `Bluesky.API Tests` {
+    @Test
+    func `a call reads back from the request it is written to`() throws {
+        let query = Bluesky.API.Com.Atproto.Server.GetServiceAuth.Input(.init(aud: "did:web:pds.example"))
+        #expect(try Bluesky.API.Laws.reads(.com(.atproto(.server(.getServiceAuth(query))))))
+    }
+
+    @Test
+    func `a token asked through the answer equals the implementation asked directly`() async {
+        let server = Interface.Path<Bluesky.API, Bluesky.API>.root
+            .appending(Bluesky.API.Structure.com.self)
+            .appending(Bluesky.API.Com.Structure.atproto.self)
+            .appending(Bluesky.API.Com.Atproto.Structure.server.self)
+        let wire = Wire(#"{"token":"service"}"#)
+
+        #expect(
+            await Bluesky.API.Laws.answers(
+                Bluesky.API.Com.Atproto.Server.GetServiceAuth.self,
+                .init(.init(aud: "did:web:pds.example")),
+                at: server,
+                as: wire.api
+            )
+        )
+    }
+
     @Test
     func `a session is opened with the identifier and the password as JSON`() async throws {
         let wire = Wire(#"{"accessJwt":"access","refreshJwt":"refresh","handle":"lantern.example","did":"did:plc:invented"}"#)
@@ -102,12 +127,12 @@ extension `Bluesky.API Tests` {
     @Test
     func `a whole video goes as mp4 with the account and its name in the query`() async throws {
         let wire = Wire(#"{"jobStatus":\#(Self.status)}"#)
-        _ = try await wire.api.app.bsky.video.uploadVideo(.init(did: invented, name: "film.mp4"), [1, 2, 3].map(Byte.init(bitPattern:)))
+        _ = try await wire.api.app.bsky.video.uploadVideo(.init(did: invented, name: "film.mp4"), [Byte](bitPatterns: [1, 2, 3]))
 
         #expect(wire.request?.method == .post)
         #expect(wire.request?.target.reference == "/xrpc/app.bsky.video.uploadVideo?did=did:plc:invented&name=film.mp4")
         #expect(wire.request?.headers[.contentType].first?.text == "video/mp4")
-        #expect(wire.request?.content == [1, 2, 3].map(Byte.init(bitPattern:)))
+        #expect(wire.request?.content == [Byte](bitPatterns: [1, 2, 3]))
     }
 
     @Test
@@ -120,7 +145,7 @@ extension `Bluesky.API Tests` {
         #expect(text(started.request?.content) == #"{"sizeBytes":4,"mimeType":"video/mp4","name":"film.mp4","width":1080,"height":1920}"#)
 
         let sent = Wire(#"{"partNumber":2,"sizeBytes":2}"#)
-        _ = try await sent.api.app.bsky.video.uploadPart(.init(jobId: "u1", partNumber: 2), [3, 4].map(Byte.init(bitPattern:)))
+        _ = try await sent.api.app.bsky.video.uploadPart(.init(jobId: "u1", partNumber: 2), [Byte](bitPatterns: [3, 4]))
         #expect(sent.request?.method == .post)
         #expect(sent.request?.target.reference == "/xrpc/app.bsky.video.uploadPart?jobId=u1&partNumber=2")
         #expect(sent.request?.headers[.contentType].first?.text == "application/octet-stream")
